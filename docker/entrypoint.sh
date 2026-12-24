@@ -8,7 +8,7 @@ if [ ! -f .env ]; then
 fi
 
 # Settings passed in by the host (for example Render) win over the defaults in .env.
-for key in APP_ENV APP_DEBUG APP_URL; do
+for key in APP_ENV APP_DEBUG APP_URL SESSION_SECURE_COOKIE; do
     eval "value=\${$key:-}"
     if [ -n "$value" ]; then
         if grep -q "^$key=" .env; then

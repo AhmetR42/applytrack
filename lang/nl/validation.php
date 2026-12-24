@@ -17,6 +17,10 @@ return [
     'min' => [
         'string' => ':Attribute moet minimaal :min tekens bevatten.',
     ],
+    'password' => [
+        'letters' => ':Attribute moet minstens één letter bevatten.',
+        'numbers' => ':Attribute moet minstens één cijfer bevatten.',
+    ],
     'required' => ':Attribute is verplicht.',
     'string' => ':Attribute moet tekst zijn.',
     'unique' => 'Dit :attribute is al in gebruik.',

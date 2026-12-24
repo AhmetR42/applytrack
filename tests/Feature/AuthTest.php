@@ -20,8 +20,8 @@ class AuthTest extends TestCase
         $this->post('/register', [
             'name' => 'Ahmet',
             'email' => 'ahmet@example.com',
-            'password' => 'secret-password',
-            'password_confirmation' => 'secret-password',
+            'password' => 'secret-password-42',
+            'password_confirmation' => 'secret-password-42',
         ])->assertRedirect(route('dashboard'));
 
         $this->assertAuthenticated();
@@ -33,7 +33,7 @@ class AuthTest extends TestCase
         $this->post('/register', [
             'name' => 'Ahmet',
             'email' => 'ahmet@example.com',
-            'password' => 'secret-password',
+            'password' => 'secret-password-42',
             'password_confirmation' => 'something-else',
         ])->assertSessionHasErrors('password');
 

@@ -66,11 +66,13 @@ class JobApplication extends Model
         return $this->hasMany(StatusChange::class)->latest('id');
     }
 
-    public function scopeSearch(Builder $query, ?string $term): Builder
+    public function scopeSearch(Builder $query, mixed $term): Builder
     {
-        if (blank($term)) {
+        if (! is_string($term) || blank($term)) {
             return $query;
         }
+
+        $term = mb_substr(trim($term), 0, 100);
 
         return $query->where(function (Builder $query) use ($term) {
             $query->where('company', 'like', "%{$term}%")
@@ -79,9 +81,9 @@ class JobApplication extends Model
         });
     }
 
-    public function scopeWithStatus(Builder $query, ?string $status): Builder
+    public function scopeWithStatus(Builder $query, mixed $status): Builder
     {
-        $status = ApplicationStatus::tryFrom((string) $status);
+        $status = is_string($status) ? ApplicationStatus::tryFrom($status) : null;
 
         return $status ? $query->where('status', $status) : $query;
     }

@@ -19,9 +19,10 @@ class JobApplicationController extends Controller
     {
         $sort = in_array($request->query('sort'), self::SORTABLE, true) ? $request->query('sort') : 'created_at';
         $direction = $request->query('direction') === 'asc' ? 'asc' : 'desc';
+        $search = is_string($request->query('q')) ? $request->query('q') : null;
 
         $applications = $request->user()->jobApplications()
-            ->search($request->query('q'))
+            ->search($search)
             ->withStatus($request->query('status'))
             ->orderBy($sort, $direction)
             ->orderByDesc('id')
@@ -33,6 +34,7 @@ class JobApplicationController extends Controller
             'statuses' => ApplicationStatus::cases(),
             'sort' => $sort,
             'direction' => $direction,
+            'search' => $search,
         ]);
     }
 

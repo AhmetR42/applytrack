@@ -24,7 +24,7 @@
     </div>
 
     <form method="GET" class="filters card">
-        <input type="search" name="q" value="{{ request('q') }}" placeholder="{{ __('Search company, position or city') }}" aria-label="{{ __('Search') }}">
+        <input type="search" name="q" value="{{ $search }}" placeholder="{{ __('Search company, position or city') }}" aria-label="{{ __('Search') }}">
         <select name="status" aria-label="{{ __('Status') }}" data-autosubmit>
             <option value="">{{ __('All statuses') }}</option>
             @foreach ($statuses as $status)

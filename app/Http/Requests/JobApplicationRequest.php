@@ -17,7 +17,7 @@ class JobApplicationRequest extends FormRequest
             'company' => ['required', 'string', 'max:120'],
             'position' => ['required', 'string', 'max:120'],
             'location' => ['nullable', 'string', 'max:120'],
-            'url' => ['nullable', 'url', 'max:255'],
+            'url' => ['nullable', 'url:http,https', 'max:255'],
             'contact_email' => ['nullable', 'email', 'max:255'],
             'status' => ['required', Rule::enum(ApplicationStatus::class)],
             'applied_on' => ['nullable', 'date', 'before_or_equal:today'],

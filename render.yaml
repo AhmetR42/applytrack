@@ -10,3 +10,5 @@ services:
         value: production
       - key: APP_DEBUG
         value: "false"
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
